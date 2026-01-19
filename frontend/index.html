@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/clash-display" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div class="ambient-glow"></div>
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="title-container">
+                <h1 class="game-title">♠ BLACKJACK ♥</h1>
+                <p class="subtitle">by Tarek Chaalan</p>
+            </div>
+            <div class="start-form">
+                <div class="form-group">
+                    <label>Players</label>
+                    <div id="player-list" class="player-list"></div>
+                    <button id="add-player-btn" class="btn btn-secondary btn-small" type="button">Add Player</button>
+                </div>
+                <div class="form-group">
+                    <label for="room-code">Room Code (join existing game)</label>
+                    <input type="text" id="room-code" placeholder="AB12C" autocomplete="off">
+                </div>
+                <div class="start-actions">
+                    <button id="start-btn" class="btn btn-primary" type="button">Create Game</button>
+                    <button id="join-btn" class="btn btn-secondary" type="button">Join Room</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Dealer Section -->
+            <div class="dealer-section">
+                <div class="section-header">
+                    <h2>Dealer</h2>
+                    <span id="dealer-value" class="hand-value"></span>
+                </div>
+                <div class="dealer-row">
+                    <div id="dealer-cards" class="cards-container"></div>
+                </div>
+            </div>
+
+            <!-- Message Area -->
+            <div id="message-area" class="message-area">
+                <span id="game-message">Place your bet to start!</span>
+            </div>
+
+            <!-- Player Section -->
+            <div class="player-section">
+                <div class="section-header">
+                    <h2>Players</h2>
+                    <span id="room-code-display" class="room-code hidden"></span>
+                </div>
+                <div id="players-container" class="players-container"></div>
+            </div>
+
+            <!-- Controls -->
+            <div id="controls" class="controls">
+                <!-- Betting Controls -->
+                <div id="betting-controls" class="control-group">
+                    <div class="bet-chips">
+                        <button class="chip-btn" data-amount="10">$10</button>
+                        <button class="chip-btn" data-amount="25">$25</button>
+                        <button class="chip-btn" data-amount="50">$50</button>
+                        <button class="chip-btn" data-amount="100">$100</button>
+                        <button class="chip-btn" data-amount="500">$500</button>
+                    </div>
+                    <div class="bet-input-group">
+                        <input type="number" id="bet-input" min="1" value="10" placeholder="Bet amount">
+                        <button id="place-bet-btn" class="btn btn-primary">Place Bet</button>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div id="action-controls" class="control-group hidden">
+                    <button id="hit-btn" class="btn btn-action">Hit</button>
+                    <button id="stand-btn" class="btn btn-action">Stand</button>
+                    <button id="double-btn" class="btn btn-action">Double</button>
+                    <button id="split-btn" class="btn btn-action">Split</button>
+                </div>
+
+                <!-- Round Over Controls -->
+                <div id="round-over-controls" class="control-group hidden">
+                    <button id="new-round-btn" class="btn btn-primary">New Round</button>
+                    <button id="new-game-btn" class="btn btn-secondary">New Game</button>
+                </div>
+            </div>
+
+            <!-- Count Display (hidden by default) -->
+            <div id="count-display" class="count-display hidden">
+                Running Count: <span id="running-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/app.js"></script>
+</body>
+</html>
