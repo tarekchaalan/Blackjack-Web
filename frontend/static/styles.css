@@ -398,7 +398,7 @@ body::after {
   /* White padding: */
   /* background: #ffffff; */
   /* no padding: */
-  background: transparent;
+  backgroundw: transparent;
   border: none;
 }
 
